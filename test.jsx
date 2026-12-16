@@ -44,6 +44,29 @@ test('react-markdown (core)', async function (t) {
   })
 })
 
+test('should link to the changelog for removed options', async function (t) {
+  const cases = [
+    ['includeElementIndex', 'remove-includeelementindex'],
+    ['rawSourcePos', 'remove-rawsourcepos'],
+    ['sourcePos', 'remove-sourcepos'],
+    ['transformImageUri', 'add-urltransform'],
+    ['transformLinkUri', 'add-urltransform']
+  ]
+  await Promise.all(
+    cases.map(function ([prop, fragment]) {
+      return t.test(prop, function () {
+        const props = {children: 'a', [prop]: true}
+        assert.throws(
+          function () {
+            renderToStaticMarkup(<Markdown {...props} />)
+          },
+          new RegExp(String.raw`changelog\.md#${fragment}>`)
+        )
+      })
+    })
+  )
+})
+
 test('Markdown', async function (t) {
   await t.test('should work', function () {
     assert.equal(renderToStaticMarkup(<Markdown children="a" />), '<p>a</p>')
