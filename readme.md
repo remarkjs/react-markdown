@@ -231,7 +231,7 @@ see [`MarkdownAsync`][api-markdown-async].
 
 ###### Parameters
 
-* `options` ([`Options`][api-options])
+* `options` ([`HooksOptions`][api-hooks-options])
   — props
 
 ###### Returns
