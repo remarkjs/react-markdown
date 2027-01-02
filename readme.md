@@ -810,6 +810,8 @@ It lets you define your own schema of what is and isn’t allowed.
   — hook based alternative
 * [`rehype-react`][github-rehype-react]
   — turn HTML into React elements
+* [`react-native-remark`][github-react-native-remark]
+  — remark on React Native
 
 ## Contribute
 
@@ -888,6 +890,8 @@ abide by its terms.
 [github-mdx]: https://github.com/mdx-js/mdx/
 
 [github-micromark]: https://github.com/micromark/micromark
+
+[github-react-native-remark]: https://github.com/imwithye/react-native-remark
 
 [github-react-remark]: https://github.com/remarkjs/react-remark
 
