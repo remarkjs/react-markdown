@@ -40,17 +40,32 @@ const xoConfig = [
       // Horrible.
       'unicorn/prefer-continue': 'off',
       // Ugly.
+      'unicorn/prefer-dom-node-html-methods': 'off',
+      // Ugly.
       'unicorn/prefer-early-return': 'off',
       // Wrong about test cases.
       'unicorn/prefer-https': 'off',
       // Not good.
       'unicorn/prefer-promise-with-resolvers': 'off',
+      // Ugly.
+      'unicorn/prefer-simple-condition-first': 'off',
       // Bad.
-      'unicorn/require-array-sort-compare': 'off'
+      'unicorn/require-array-sort-compare': 'off',
+      // Ugly.
+      'unicorn/single-line-block-comment-style': 'off'
     },
     space: true
   },
-  {rules: {'prefer-arrow-callback': 'off'}}
+  {rules: {'prefer-arrow-callback': 'off'}},
+  {
+    files: ['package.json'],
+    rules: {
+      'package-json/no-orphan-types': 'off',
+      'package-json/require-engines': 'off',
+      'package-json/sort-files': 'off',
+      'package-json/sort-properties': 'off'
+    }
+  }
 ]
 
 export default xoConfig
