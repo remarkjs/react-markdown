@@ -414,6 +414,15 @@ test('Markdown', async function (t) {
     )
   })
 
+  await t.test('should support `urlTransform` w/ other protocols', function () {
+    assert.equal(
+      renderToStaticMarkup(
+        <Markdown children="[a](b:c)" urlTransform={String} />
+      ),
+      '<p><a href="b:c">a</a></p>'
+    )
+  })
+
   await t.test('should support `skipHtml`', function () {
     const actual = renderToStaticMarkup(
       <Markdown children="a<i>b</i>c" skipHtml />
