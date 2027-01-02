@@ -1249,6 +1249,28 @@ test('MarkdownHooks', async function (t) {
 
     assert.equal(result.container.innerHTML, '<p>b</p>')
   })
+
+  await t.test('should transform URLs once when rerendering', function () {
+    /** @type {ComponentProps<typeof MarkdownHooks>} */
+    const options = {
+      children: '[a](b)',
+      urlTransform(url) {
+        return 'c/' + url
+      }
+    }
+    const result = render(<MarkdownHooks {...options} />)
+    result.rerender(<MarkdownHooks {...options} />)
+    assert.equal(result.container.innerHTML, '<p><a href="c/b">a</a></p>')
+  })
+
+  await t.test('should restore elements when rerendering', function () {
+    const result = render(
+      <MarkdownHooks children="*a*" disallowedElements={['em']} />
+    )
+    assert.equal(result.container.innerHTML, '<p></p>')
+    result.rerender(<MarkdownHooks children="*a*" />)
+    assert.equal(result.container.innerHTML, '<p><em>a</em></p>')
+  })
 })
 
 /**
